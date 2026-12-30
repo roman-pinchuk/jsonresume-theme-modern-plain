@@ -13,7 +13,7 @@
 <div class="resume-container" aria-label="Resume of {{basics.name}}" role="main">
     <header class="resume-header">
         <div class="header-left">
-            <h1>{{uppercase basics.name}}</h1>
+            <h1>{{basics.name}}</h1>
             <p class="job-title">{{basics.label}}</p>
             {{#if basics.availability}}
             <p class="availability">{{basics.availability}}</p>
@@ -162,35 +162,31 @@
                 <h1>EDUCATION</h1>
                 {{#each education}}
                 <div class="education-entry">
-                    <p>
-                        <strong>
-                        {{#if url}}
-                        <a href="{{url}}" target="_blank" rel="noopener noreferrer nofollow">{{studyType}}{{#if area}} {{area}}{{/if}}</a>
-                        {{else}}
-                        {{studyType}}{{#if area}} {{area}}{{/if}}
-                        {{/if}}
-                        </strong>
-                        <span>- {{institution}}{{#if startDate}} ({{formatYear startDate}} - {{#if endDate}}{{formatYear endDate}}{{else}}Present{{/if}}){{else}}{{#if endDate}} ({{formatYear endDate}}){{/if}}{{/if}}{{#if gpa}}; GPA: {{gpa}}{{/if}}</span>
+                    <p class="education-institution">
+                        {{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer nofollow">{{formatInstitution institution}}</a>{{else}}{{formatInstitution institution}}{{/if}}
+                    </p>
+                    <p class="education-details-line">
+                        {{#eq studyType "BSc"}}Bachelor of Science{{else}}{{studyType}}{{/eq}}{{#if area}} in {{area}}{{/if}}
+                        {{#if endDate}} | Graduation: {{formatYear endDate}}{{else}}{{#if startDate}} | Start: {{formatYear startDate}}{{/if}}{{/if}}
+                        {{#if gpa}} | GPA: {{gpa}}{{/if}}
                     </p>
                 </div>
                 {{/each}}
-                {{#if certificates}}
-                {{#each certificates}}
-                <div class="education-entry">
-                    <p>
-                        {{#if url}}
-                        <a href="{{url}}" target="_blank" rel="noopener noreferrer nofollow"><strong class="certification">{{name}}</strong></a>
-                        {{else}}
-                        <strong class="certification">{{name}}</strong>
-                        {{/if}}
-                        <span>({{issuer}}{{#if date}}, {{formatYear date}}{{/if}})</span>
-                    </p>
-                </div>
-                {{/each}}
-                {{/if}}
             </section>
 
         </div>
+        {{/if}}
+        {{#if certificates}}
+        <section class="certifications">
+            <h1>CERTIFICATIONS</h1>
+            {{#each certificates}}
+            <p class="certification-entry">
+                {{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer nofollow">{{name}}</a>{{else}}{{name}}{{/if}}
+                {{#if issuer}} — {{issuer}}{{/if}}{{#if date}} | {{formatYear date}}{{/if}}
+            </p>
+            {{/each}}
+        </section>
+        {{/if}}
         {{#if languages}}
         <section class="languages">
             <h1>LANGUAGES</h1>
@@ -200,18 +196,6 @@
                 {{/each}}
             </div>
         </section>
-        {{/if}}
-        {{else}}
-        {{#if languages}}
-        <section class="languages">
-            <h1>LANGUAGES</h1>
-            <div class="language-list">
-                {{#each languages}}
-                <p><strong>{{language}}:</strong> {{fluency}}</p>
-                {{/each}}
-            </div>
-        </section>
-        {{/if}}
         {{/if}}
     </div>
 </div>

@@ -40,8 +40,12 @@ Handlebars.registerHelper('formatPhone', function(phone) {
 
 Handlebars.registerHelper('formatYear', function(date) {
     if (!date) return '';
-    const d = new Date(date);
-    return d.getFullYear();
+    const match = String(date).match(/^(\d{4})/);
+    return match ? match[1] : date;
+});
+
+Handlebars.registerHelper('formatInstitution', function(institution) {
+    return institution ? String(institution).replace(/,\s*RU$/i, ', Russia') : '';
 });
 
 Handlebars.registerHelper('extractDomain', function(url) {

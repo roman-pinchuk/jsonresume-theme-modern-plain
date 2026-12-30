@@ -302,8 +302,14 @@ a:focus {
     margin-bottom: 0.2em;
 }
 
-.education-entry p:first-of-type {
-    margin-bottom: 0.6em;
+.education-entry .education-institution {
+    font-weight: 700;
+    margin-bottom: .05em;
+}
+
+.education-entry .education-details-line {
+    color: var(--text-secondary-color);
+    margin-bottom: .35em;
 }
 
 .education-entry p:has(strong.certification) {
@@ -648,6 +654,40 @@ strong.certification {
         font-weight: 300 !important;
         color: #555 !important;
         font-size: .82rem !important;
+    }
+    .education-entry .education-institution,
+    .education-entry .education-details-line {
+        display: block !important;
+        font-size: .9rem !important;
+        line-height: 1.12 !important;
+        margin: 0 !important;
+    }
+    .education-entry .education-institution {
+        font-weight: 700 !important;
+    }
+    .education-entry .education-details-line {
+        color: #555 !important;
+        margin-bottom: .18em !important;
+    }
+    .social-links svg,
+    .company-url svg {
+        display: none !important;
+    }
+    .social-links {
+        display: block !important;
+    }
+    .social-links a {
+        display: inline !important;
+        font-size: .9rem !important;
+    }
+    .social-links .separator {
+        display: inline !important;
+        margin: 0 .25em !important;
+    }
+    .certification-entry {
+        font-size: .9rem !important;
+        line-height: 1.12 !important;
+        margin-bottom: .15em !important;
     }
     .notes { page-break-before: avoid; }
     .experience-entry,
